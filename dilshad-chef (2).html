@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dilshad Chef | Chicken Specialist Restaurant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --charcoal:#1B1512;
+    --smoke:#251E19;
+    --card:#2C241E;
+    --ember:#C1440E;
+    --ember-bright:#E8560F;
+    --saffron:#E8A33D;
+    --cream:#F3E6D0;
+    --ash:#9C8F80;
+    --line: rgba(243,230,208,0.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--charcoal);
+    color:var(--cream);
+    font-family:'Work Sans', sans-serif;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    letter-spacing:0.5px;
+    text-transform:uppercase;
+  }
+  .mono{font-family:'Space Mono', monospace;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  img{max-width:100%;display:block;}
+  .container{max-width:1180px;margin:0 auto;padding:0 24px;}
+
+  /* charred torn-edge divider */
+  .torn{
+    height:26px;
+    width:100%;
+    background:var(--charcoal);
+    clip-path: polygon(0% 0%,3% 100%,6% 0%,9% 100%,12% 0%,15% 100%,18% 0%,21% 100%,24% 0%,27% 100%,30% 0%,33% 100%,36% 0%,39% 100%,42% 0%,45% 100%,48% 0%,51% 100%,54% 0%,57% 100%,60% 0%,63% 100%,66% 0%,69% 100%,72% 0%,75% 100%,78% 0%,81% 100%,84% 0%,87% 100%,90% 0%,93% 100%,96% 0%,100% 100%,100% 0%);
+  }
+  .torn.flip{transform:rotate(180deg);}
+
+  /* NAV */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:1000;
+    background:rgba(27,21,18,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 24px; max-width:1180px; margin:0 auto;
+  }
+  .logo{
+    font-family:'Anton', sans-serif;
+    font-size:1.5rem;
+    letter-spacing:1px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo span{color:var(--ember-bright);}
+  .nav-links{display:flex; gap:32px; font-weight:600; font-size:0.95rem;}
+  .nav-links a{position:relative; padding:4px 0;}
+  .nav-links a::after{
+    content:''; position:absolute; left:0; bottom:0; width:0; height:2px;
+    background:var(--saffron); transition:width .25s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .cart-btn{
+    background:var(--ember); color:var(--cream); border:none;
+    padding:10px 18px; border-radius:2px; font-weight:700; cursor:pointer;
+    display:flex; align-items:center; gap:8px; font-family:'Work Sans';
+    transition:background .2s ease;
+  }
+  .cart-btn:hover{background:var(--ember-bright);}
+  .cart-count{
+    background:var(--charcoal); color:var(--saffron); font-family:'Space Mono';
+    border-radius:50%; width:22px; height:22px; display:flex; align-items:center;
+    justify-content:center; font-size:0.75rem;
+  }
+  .hamburger{display:none; background:none; border:none; color:var(--cream); font-size:1.6rem; cursor:pointer;}
+
+  /* HERO */
+  .hero{
+    min-height:100vh; display:flex; align-items:center; position:relative;
+    padding-top:80px;
+    background:
+      radial-gradient(ellipse at 20% 30%, rgba(193,68,14,0.25), transparent 55%),
+      radial-gradient(ellipse at 80% 70%, rgba(232,163,61,0.15), transparent 50%),
+      var(--charcoal);
+    overflow:hidden;
+  }
+  .ember-particle{
+    position:absolute; bottom:-10px; border-radius:50%;
+    background:var(--saffron); opacity:0.8;
+    animation: rise linear infinite;
+    box-shadow:0 0 8px 2px rgba(232,163,61,0.6);
+  }
+  @keyframes rise{
+    0%{transform:translateY(0) translateX(0); opacity:0.9;}
+    80%{opacity:0.5;}
+    100%{transform:translateY(-100vh) translateX(20px); opacity:0;}
+  }
+  .hero-inner{
+    position:relative; z-index:2; max-width:1180px; margin:0 auto; padding:0 24px;
+    width:100%;
+  }
+  .eyebrow{
+    color:var(--saffron); font-family:'Space Mono', monospace; font-size:0.85rem;
+    letter-spacing:3px; text-transform:uppercase; margin-bottom:18px;
+    display:flex; align-items:center; gap:12px;
+  }
+  .eyebrow::before{content:''; width:36px; height:2px; background:var(--saffron);}
+  .hero h1{
+    font-size:clamp(3rem, 9vw, 6.5rem); line-height:0.95; color:var(--cream);
+  }
+  .hero h1 em{font-style:normal; color:var(--ember-bright);}
+  .hero p{
+    max-width:520px; margin-top:24px; font-size:1.15rem; color:var(--ash); line-height:1.6;
+  }
+  .hero-cta{display:flex; gap:16px; margin-top:36px; flex-wrap:wrap;}
+  .btn{
+    padding:15px 32px; font-weight:700; border-radius:2px; cursor:pointer;
+    font-size:1rem; border:2px solid transparent; transition:all .2s ease;
+    display:inline-block;
+  }
+  .btn-primary{background:var(--ember); color:var(--cream); border-color:var(--ember);}
+  .btn-primary:hover{background:var(--ember-bright); border-color:var(--ember-bright);}
+  .btn-outline{border-color:var(--cream); color:var(--cream); background:transparent;}
+  .btn-outline:hover{border-color:var(--saffron); color:var(--saffron);}
+
+  .hero-stats{
+    display:flex; gap:48px; margin-top:64px; flex-wrap:wrap;
+  }
+  .hero-stats div{border-left:2px solid var(--ember); padding-left:14px;}
+  .hero-stats .num{font-family:'Anton'; font-size:2.2rem; color:var(--saffron);}
+  .hero-stats .lbl{font-size:0.85rem; color:var(--ash); text-transform:uppercase; letter-spacing:1px;}
+
+  /* SECTION SHARED */
+  section{padding:100px 0;}
+  .sec-head{text-align:center; max-width:640px; margin:0 auto 56px;}
+  .sec-head .eyebrow{justify-content:center;}
+  .sec-head h2{font-size:clamp(2.2rem,5vw,3.4rem); color:var(--cream);}
+  .sec-head p{color:var(--ash); margin-top:16px; font-size:1.05rem;}
+
+  /* ABOUT */
+  .about{background:var(--smoke);}
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center;}
+  .about-visual{
+    aspect-ratio:4/5; border-radius:4px; position:relative;
+    background:linear-gradient(160deg, var(--card), var(--charcoal));
+    border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    font-size:8rem;
+  }
+  .about-visual::before{
+    content:''; position:absolute; inset:16px; border:1px dashed var(--ember);
+    border-radius:4px; opacity:0.4;
+  }
+  .about-text h3{font-size:1.9rem; color:var(--saffron); margin-bottom:20px;}
+  .about-text p{color:var(--ash); line-height:1.8; margin-bottom:16px; font-size:1.02rem;}
+  .about-badges{display:flex; gap:24px; margin-top:28px; flex-wrap:wrap;}
+  .badge{
+    border:1px solid var(--line); padding:14px 18px; border-radius:2px;
+    font-family:'Space Mono'; font-size:0.85rem; color:var(--saffron);
+  }
+
+  /* MENU */
+  .menu{background:var(--charcoal);}
+  .menu-controls{
+    display:flex; justify-content:space-between; align-items:center; gap:24px;
+    margin-bottom:40px; flex-wrap:wrap;
+  }
+  .filters{display:flex; gap:10px; flex-wrap:wrap;}
+  .filter-btn{
+    padding:9px 18px; border:1px solid var(--line); background:transparent;
+    color:var(--ash); border-radius:20px; cursor:pointer; font-size:0.85rem;
+    font-weight:600; transition:all .2s ease; font-family:'Work Sans';
+  }
+  .filter-btn.active, .filter-btn:hover{
+    background:var(--ember); border-color:var(--ember); color:var(--cream);
+  }
+  .search-box{
+    display:flex; align-items:center; background:var(--card);
+    border:1px solid var(--line); border-radius:20px; padding:8px 16px; gap:8px;
+    min-width:220px;
+  }
+  .search-box input{
+    background:none; border:none; outline:none; color:var(--cream); font-size:0.9rem;
+    width:100%; font-family:'Work Sans';
+  }
+  .search-box input::placeholder{color:var(--ash);}
+
+  .menu-grid{
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+    gap:20px;
+  }
+  .item-card{
+    background:var(--card); border:1px solid var(--line); border-radius:4px;
+    overflow:hidden; display:flex; flex-direction:column;
+    transition:transform .2s ease, border-color .2s ease;
+    position:relative;
+  }
+  .item-card:hover{transform:translateY(-4px); border-color:var(--ember);}
+  .item-photo-wrap{
+    position:relative; width:100%; aspect-ratio:4/3; overflow:hidden;
+    background:linear-gradient(160deg, var(--smoke), var(--charcoal));
+  }
+  .item-photo-wrap img{
+    width:100%; height:100%; object-fit:cover; display:block;
+    transition:transform .35s ease;
+  }
+  .item-card:hover .item-photo-wrap img{transform:scale(1.06);}
+  .item-id{
+    position:absolute; top:10px; right:10px; font-family:'Space Mono'; color:var(--cream);
+    background:rgba(27,21,18,0.65); backdrop-filter:blur(4px);
+    padding:3px 8px; border-radius:12px; font-size:0.7rem; z-index:2;
+  }
+  .item-body{padding:18px 22px 22px; display:flex; flex-direction:column; gap:10px; flex-grow:1;}
+  .item-top{display:none;}
+  .item-icon{font-size:1.8rem;}
+  .item-name{font-size:1.08rem; font-weight:700; color:var(--cream); line-height:1.3;}
+  .item-desc{font-size:0.85rem; color:var(--ash); line-height:1.5; flex-grow:1;}
+  .item-bottom{
+    display:flex; justify-content:space-between; align-items:center; margin-top:6px;
+    border-top:1px solid var(--line); padding-top:14px;
+  }
+  .item-price{font-family:'Space Mono'; color:var(--saffron); font-size:1.05rem; font-weight:700;}
+  .add-btn{
+    background:transparent; border:1.5px solid var(--ember); color:var(--ember-bright);
+    width:34px; height:34px; border-radius:50%; font-size:1.3rem; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; transition:all .2s ease;
+    line-height:1;
+  }
+  .add-btn:hover{background:var(--ember); color:var(--cream);}
+  .no-results{grid-column:1/-1; text-align:center; color:var(--ash); padding:60px 0; font-family:'Space Mono';}
+
+  /* GALLERY */
+  .gallery{background:var(--smoke);}
+  .gallery-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:16px;
+  }
+  .gallery-grid div{
+    aspect-ratio:1; border-radius:4px; display:flex; align-items:center; justify-content:center;
+    font-size:3rem; border:1px solid var(--line);
+  }
+  .g1{background:linear-gradient(135deg,#3a2115,#1B1512); grid-row:span 2; aspect-ratio:auto;}
+  .g2{background:linear-gradient(135deg,#2c241e,#1B1512);}
+  .g3{background:linear-gradient(135deg,#402711,#1B1512);}
+  .g4{background:linear-gradient(135deg,#33220f,#1B1512);}
+  .g5{background:linear-gradient(135deg,#2c241e,#1B1512);}
+  .g6{background:linear-gradient(135deg,#402711,#1B1512);}
+  .g7{background:linear-gradient(135deg,#33220f,#1B1512);}
+
+  /* TESTIMONIALS */
+  .testimonials{background:var(--charcoal);}
+  .test-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .test-card{
+    background:var(--card); border:1px solid var(--line); padding:28px; border-radius:4px;
+  }
+  .stars{color:var(--saffron); letter-spacing:2px; margin-bottom:14px;}
+  .test-card p{color:var(--ash); line-height:1.7; font-size:0.95rem; margin-bottom:18px;}
+  .test-name{font-weight:700; color:var(--cream);}
+  .test-loc{font-size:0.8rem; color:var(--ash); font-family:'Space Mono';}
+
+  /* CONTACT */
+  .contact{background:var(--smoke);}
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px;}
+  .contact-info p{color:var(--ash); line-height:1.9; margin-bottom:8px;}
+  .contact-info strong{color:var(--saffron);}
+  .info-row{display:flex; gap:16px; margin-bottom:28px; align-items:flex-start;}
+  .info-icon{font-size:1.5rem;}
+  form{display:flex; flex-direction:column; gap:16px;}
+  form input, form textarea{
+    background:var(--card); border:1px solid var(--line); color:var(--cream);
+    padding:14px 16px; border-radius:2px; font-family:'Work Sans'; font-size:0.95rem;
+    outline:none;
+  }
+  form input:focus, form textarea:focus{border-color:var(--ember);}
+  form textarea{resize:vertical; min-height:110px;}
+
+  /* FOOTER */
+  footer{background:var(--charcoal); border-top:1px solid var(--line); padding:48px 0 24px;}
+  .footer-grid{
+    display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:40px; margin-bottom:36px;
+  }
+  .footer-grid h4{color:var(--saffron); font-size:0.95rem; margin-bottom:16px; text-transform:uppercase; letter-spacing:1px;}
+  .footer-grid ul li{margin-bottom:10px;}
+  .footer-grid ul li a{color:var(--ash); font-size:0.9rem;}
+  .footer-grid ul li a:hover{color:var(--cream);}
+  .footer-bottom{
+    border-top:1px solid var(--line); padding-top:24px; text-align:center;
+    color:var(--ash); font-size:0.85rem; font-family:'Space Mono';
+  }
+
+  /* CART DRAWER */
+  .overlay{
+    position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:1998;
+    opacity:0; pointer-events:none; transition:opacity .3s ease;
+  }
+  .overlay.open{opacity:1; pointer-events:auto;}
+  .cart-drawer{
+    position:fixed; top:0; right:-420px; width:400px; max-width:90vw; height:100vh;
+    background:var(--smoke); z-index:1999; transition:right .35s ease;
+    display:flex; flex-direction:column; border-left:1px solid var(--line);
+  }
+  .cart-drawer.open{right:0;}
+  .cart-head{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:24px; border-bottom:1px solid var(--line);
+  }
+  .cart-head h3{font-size:1.4rem; color:var(--cream);}
+  .close-cart{background:none; border:none; color:var(--cream); font-size:1.6rem; cursor:pointer;}
+  .cart-items{flex-grow:1; overflow-y:auto; padding:16px 24px;}
+  .cart-item{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:14px 0; border-bottom:1px solid var(--line); gap:10px;
+  }
+  .cart-item .ci-name{font-weight:600; font-size:0.92rem; color:var(--cream);}
+  .cart-item .ci-price{font-family:'Space Mono'; color:var(--saffron); font-size:0.85rem;}
+  .qty-controls{display:flex; align-items:center; gap:8px;}
+  .qty-controls button{
+    width:24px; height:24px; border-radius:50%; border:1px solid var(--line);
+    background:transparent; color:var(--cream); cursor:pointer; font-size:0.9rem;
+  }
+  .cart-empty{color:var(--ash); text-align:center; padding:60px 20px; font-family:'Space Mono'; font-size:0.9rem;}
+  .cart-footer{padding:24px; border-top:1px solid var(--line);}
+  .cart-total{
+    display:flex; justify-content:space-between; font-size:1.15rem; font-weight:700;
+    margin-bottom:18px; color:var(--cream);
+  }
+  .cart-total span:last-child{color:var(--saffron); font-family:'Space Mono';}
+  .whatsapp-btn{
+    width:100%; background:#25D366; color:#0d1a0f; border:none; padding:15px;
+    border-radius:2px; font-weight:700; cursor:pointer; font-size:1rem;
+  }
+
+  @media(max-width:900px){
+    .about-grid, .contact-grid{grid-template-columns:1fr; gap:36px;}
+    .about-visual{order:-1;}
+    .test-grid{grid-template-columns:1fr;}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);}
+    .g1{grid-row:auto; aspect-ratio:1;}
+    .footer-grid{grid-template-columns:1fr;}
+    .nav-links{
+      position:fixed; top:73px; left:0; right:0; background:var(--charcoal);
+      flex-direction:column; padding:24px; gap:20px; border-bottom:1px solid var(--line);
+      transform:translateY(-150%); transition:transform .3s ease; z-index:999;
+    }
+    .nav-links.open{transform:translateY(0);}
+    .hamburger{display:block;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <nav>
+    <div class="logo">🔥 DILSHAD <span>CHEF</span></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div style="display:flex; align-items:center; gap:14px;">
+      <button class="cart-btn" id="openCart">🛒 Cart <span class="cart-count" id="cartCount">0</span></button>
+      <button class="hamburger" id="hamburger">☰</button>
+    </div>
+  </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div id="particles"></div>
+  <div class="hero-inner">
+    <div class="eyebrow">Delhi's Chicken Specialist Since 2010</div>
+    <h1>ASLI TANDOOR,<br><em>ASLI CHICKEN.</em></h1>
+    <p>Dilshad Chef mein har dish sirf chicken ke liye bani hai — tandoori se lekar curry, biryani se lekar BBQ tak. 50 se zyada chicken specialities, ek hi jagah.</p>
+    <div class="hero-cta">
+      <a href="#menu" class="btn btn-primary">Dekhein Poora Menu</a>
+      <a href="#contact" class="btn btn-outline">Table Book Karein</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="num">50+</div><div class="lbl">Chicken Dishes</div></div>
+      <div><div class="num">14</div><div class="lbl">Saal Ka Tajurba</div></div>
+      <div><div class="num">4.8★</div><div class="lbl">Customer Rating</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="torn"></div>
+
+<!-- ================= ABOUT ================= -->
+<section class="about" id="about">
+  <div class="container about-grid">
+    <div class="about-text">
+      <div class="eyebrow">Hamari Kahani</div>
+      <h3>Sirf Chicken, Sirf Perfection.</h3>
+      <p>Dilshad Chef 2010 mein ek chhoti tandoor dukaan se shuru hua tha. Aaj hum Delhi ke sabse pasandida chicken restaurant mein se ek hain — jahan har piece slow-marinate hota hai aur charcoal tandoor mein dum ke saath pakaya jata hai.</p>
+      <p>Hamara menu 100% chicken par focused hai — tandoori, curry, biryani, kebab, fried aur Chinese-style, sab kuch ek chhat ke neeche. Taaza masale, roz ka marination, aur khaandani recipes — yahi hai Dilshad Chef ka raaz.</p>
+      <div class="about-badges">
+        <div class="badge">100% CHICKEN MENU</div>
+        <div class="badge">CHARCOAL TANDOOR</div>
+        <div class="badge">FRESH DAILY MARINATION</div>
+      </div>
+    </div>
+    <div class="about-visual">🍗</div>
+  </div>
+</section>
+
+<div class="torn flip"></div>
+
+<!-- ================= MENU ================= -->
+<section class="menu" id="menu">
+  <div class="container">
+    <div class="sec-head">
+      <div class="eyebrow">Our Menu</div>
+      <h2>50 Chicken Specialities</h2>
+      <p>Tandoor se seedha aapki plate tak — chuniye apni pasand ki category aur order add karein.</p>
+    </div>
+
+    <div class="menu-controls">
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-cat="all">Sab Kuch</button>
+        <button class="filter-btn" data-cat="tandoori">Tandoori Starters</button>
+        <button class="filter-btn" data-cat="curry">Curry Specials</button>
+        <button class="filter-btn" data-cat="biryani">Biryani &amp; Rice</button>
+        <button class="filter-btn" data-cat="kebab">Kebab &amp; BBQ</button>
+        <button class="filter-btn" data-cat="fastfood">Fast Food</button>
+        <button class="filter-btn" data-cat="chinese">Chinese</button>
+      </div>
+      <div class="search-box">
+        🔎 <input type="text" id="searchInput" placeholder="Dish khojein...">
+      </div>
+    </div>
+
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<div class="torn"></div>
+
+<!-- ================= GALLERY ================= -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="sec-head">
+      <div class="eyebrow">Tandoor Ki Jhalak</div>
+      <h2>Gallery</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="g1">🔥</div>
+      <div class="g2">🍗</div>
+      <div class="g3">🍛</div>
+      <div class="g4">🍢</div>
+      <div class="g5">🥘</div>
+      <div class="g6">🍚</div>
+      <div class="g7">🌶️</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="testimonials">
+  <div class="container">
+    <div class="sec-head">
+      <div class="eyebrow">Customer Kya Kehte Hain</div>
+      <h2>Reviews</h2>
+    </div>
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p>"Butter Chicken aur Tandoori Chicken dono hi zabardast the. Yeh Delhi ka best chicken restaurant hai, hands down."</p>
+        <div class="test-name">Rohit Malhotra</div>
+        <div class="test-loc">Dilshad Garden</div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p>"Chicken 65 aur Chilli Chicken try kiya — taste aur portion dono perfect. Family ke saath baar baar aate hain."</p>
+        <div class="test-name">Ayesha Khan</div>
+        <div class="test-loc">Shahdara</div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p>"Biryani ka aroma hi bata deta hai ki kitni fresh hai. WhatsApp order bhi bohot easy tha, delivery fast thi."</p>
+        <div class="test-name">Vikram Singh</div>
+        <div class="test-loc">Seelampur</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="torn flip"></div>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact">
+  <div class="container contact-grid">
+    <div class="contact-info">
+      <div class="eyebrow">Sampark Karein</div>
+      <h2 style="margin-bottom:24px;">Aaiye Milte Hain</h2>
+      <div class="info-row">
+        <div class="info-icon">📍</div>
+        <div><strong>Address</strong><p>Shop No. 12, Main Market, Dilshad Garden, Delhi - 110095</p></div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">📞</div>
+        <div><strong>Phone / WhatsApp</strong><p>+91 98765 43210</p></div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">🕒</div>
+        <div><strong>Timing</strong><p>Roz — Dopeher 12:00 se Raat 11:30 tak</p></div>
+      </div>
+    </div>
+    <form onsubmit="handleFormSubmit(event)">
+      <input type="text" placeholder="Aapka Naam" required>
+      <input type="tel" placeholder="Phone Number" required>
+      <textarea placeholder="Message ya table booking ki detail likhein"></textarea>
+      <button type="submit" class="btn btn-primary">Message Bhejein</button>
+    </form>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo">🔥 DILSHAD <span>CHEF</span></div>
+        <p style="color:var(--ash); margin-top:14px; font-size:0.9rem; line-height:1.7;">Delhi ka chicken specialist — 50+ dishes, ek hi jagah. Asli tandoor, asli swaad.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="#menu">Tandoori Starters</a></li>
+          <li><a href="#menu">Curry Specials</a></li>
+          <li><a href="#menu">Biryani &amp; Rice</a></li>
+          <li><a href="#menu">Chinese Chicken</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Dilshad Chef. Sab Rights Reserved.</div>
+  </div>
+</footer>
+
+<!-- ================= CART DRAWER ================= -->
+<div class="overlay" id="overlay"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <h3>Aapka Order</h3>
+    <button class="close-cart" id="closeCart">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>Total</span><span id="cartTotal">₹0</span></div>
+    <button class="whatsapp-btn" id="whatsappOrder">✅ WhatsApp Par Order Karein</button>
+  </div>
+</div>
+
+<script>
+/* ============ MENU DATA — 50 CHICKEN ITEMS ============ */
+const WM = "https://commons.wikimedia.org/wiki/Special:FilePath/";
+const menuItems = [
+  // Tandoori Starters
+  {id:1, name:"Tandoori Chicken (Half)", desc:"Charcoal tandoor mein dum-marinated half chicken", price:280, cat:"tandoori", icon:"🍗", img:WM+"Chickentandoori.jpg?width=500"},
+  {id:2, name:"Tandoori Chicken (Full)", desc:"Poora chicken, dahi-masale mein marinate karke tandoor mein grill", price:520, cat:"tandoori", icon:"🍗", img:WM+"Picture_of_delicious_Tandoori_chicken.JPG?width=500"},
+  {id:3, name:"Chicken Tikka", desc:"Boneless chicken cubes, dahi-adrak-lehsun marinade", price:260, cat:"tandoori", icon:"🍢", img:WM+"Sumptuous_Chicken_Tikka.jpg?width=500"},
+  {id:4, name:"Malai Chicken Tikka", desc:"Creamy cashew-malai marinade mein grilled tikka", price:290, cat:"tandoori", icon:"🍢", img:WM+"Malai_chicken_tikka.JPG?width=500"},
+  {id:5, name:"Chicken Seekh Kebab", desc:"Hand-minced spiced chicken, skewer par grilled", price:250, cat:"tandoori", icon:"🍢", img:WM+"Indian_Chicken_Seekh_Kebab.jpg?width=500"},
+  {id:6, name:"Chicken Reshmi Kebab", desc:"Silky malai aur mild spices ka combo", price:270, cat:"tandoori", icon:"🍢", img:WM+"Chicken_Tikka_%281%29.jpg?width=500"},
+  {id:7, name:"Afghani Chicken Tikka", desc:"Mild, creamy aur khushbudar Afghani style marinade", price:300, cat:"tandoori", icon:"🍗", img:WM+"Chicken_Tikka_1.jpg?width=500"},
+  {id:8, name:"Peshawari Chicken Tikka", desc:"Smoky, tez masalon wala Peshawar style tikka", price:310, cat:"tandoori", icon:"🍗", img:WM+"Chicken_tikka_%2824933280067%29.jpg?width=500"},
+  {id:9, name:"Chicken Hariyali Tikka", desc:"Pudina-dhania ke hare marinade mein grilled", price:280, cat:"tandoori", icon:"🌿", img:WM+"Chicken_Seekh_kabab_%26_Hariyali_Tikka.jpg?width=500"},
+  {id:10, name:"Achari Chicken Tikka", desc:"Tangy achaari masalon ka zaikedaar tadka", price:275, cat:"tandoori", icon:"🌶️", img:WM+"Zeera-chicken-tikka.jpg?width=500"},
+
+  // Curry Specials
+  {id:11, name:"Butter Chicken", desc:"Makhan-tamatar gravy mein tandoori chicken", price:320, cat:"curry", icon:"🥘", img:WM+"Butter_chicken_curry_of_Lawson.jpg?width=500"},
+  {id:12, name:"Chicken Tikka Masala", desc:"Grilled tikka pieces, spiced tomato-cream gravy", price:330, cat:"curry", icon:"🥘", img:WM+"Butter_chicken_Tikka.jpg?width=500"},
+  {id:13, name:"Chicken Curry (Desi Style)", desc:"Ghar jaisi masaledar desi chicken curry", price:260, cat:"curry", icon:"🥘", img:WM+"Chicken_curry.jpg?width=500"},
+  {id:14, name:"Kadhai Chicken", desc:"Capsicum-pyaz ke saath kadhai masala mein pakaya", price:300, cat:"curry", icon:"🥘", img:WM+"Chicken_Curry_North_Indian_Style.jpg?width=500"},
+  {id:15, name:"Chicken Do Pyaza", desc:"Do tarah ke pyaz ke saath rich gravy", price:290, cat:"curry", icon:"🥘", img:WM+"Home_cooked_Chicken_Curry.jpg?width=500"},
+  {id:16, name:"Chicken Rara", desc:"Keema aur chicken pieces ki mix spicy gravy", price:310, cat:"curry", icon:"🥘", img:WM+"Chicken_Curry_1.JPG?width=500"},
+  {id:17, name:"Chicken Rogan Josh", desc:"Kashmiri style deep-red aromatic curry", price:320, cat:"curry", icon:"🥘", img:WM+"Chicken_Curry%40_Saoji_Nagpur.JPG?width=500"},
+  {id:18, name:"Chicken Korma", desc:"Mild, malaidar aur khushbudar korma gravy", price:300, cat:"curry", icon:"🥘", img:WM+"Chicken_Korma.JPG?width=500"},
+  {id:19, name:"Chicken Handi", desc:"Mitti ki handi mein dum-pukht chicken", price:340, cat:"curry", icon:"🥘", img:WM+"Chicken_White_Qorma_%28Korma%29.JPG?width=500"},
+  {id:20, name:"Chicken Chettinad", desc:"South Indian style tez mirch masaledar curry", price:310, cat:"curry", icon:"🌶️", img:WM+"Chicken_Qurma.JPG?width=500"},
+
+  // Biryani & Rice
+  {id:21, name:"Chicken Dum Biryani", desc:"Long-grain basmati, dum par pakayi gayi biryani", price:280, cat:"biryani", icon:"🍚", img:WM+"A_traditional_Murg_Dhum_Biriyani_prepared_in_pot.jpg?width=500"},
+  {id:22, name:"Hyderabadi Chicken Biryani", desc:"Authentic Hyderabadi masalon ke saath dum biryani", price:300, cat:"biryani", icon:"🍚", img:WM+"Chicken_Hyderabadi_Biryani.JPG?width=500"},
+  {id:23, name:"Lucknowi Chicken Biryani", desc:"Awadhi style halki khushbu wali biryani", price:310, cat:"biryani", icon:"🍚", img:WM+"Chicken_Biriyani_in_banana_leaf.jpg?width=500"},
+  {id:24, name:"Chicken Fried Rice", desc:"Wok-tossed rice, chicken aur spring onion", price:220, cat:"biryani", icon:"🍚", img:WM+"Chicken_Fried_Rice.JPG?width=500"},
+  {id:25, name:"Chicken Pulao", desc:"Halke masalon mein pakaya khushbudar pulao", price:230, cat:"biryani", icon:"🍚", img:WM+"Chicken_Yakhni_Pulao.jpg?width=500"},
+  {id:26, name:"Chicken Khichdi", desc:"Dal-chawal aur chicken ka comfort combo", price:210, cat:"biryani", icon:"🍚", img:WM+"Chicken_Curry_Rice.jpg?width=500"},
+  {id:27, name:"Chicken Biryani (Family Pack)", desc:"4 logon ke liye bada family-size biryani pack", price:850, cat:"biryani", icon:"🍚", img:WM+"Spicy_Chicken_Biryani.JPG?width=500"},
+  {id:28, name:"Chicken Tehari", desc:"Chicken ke saath light masaledar tehari chawal", price:250, cat:"biryani", icon:"🍚", img:WM+"Bukhara_Chicken_Biryani_01.jpg?width=500"},
+
+  // Kebab & BBQ
+  {id:29, name:"Chicken Malai Boti", desc:"Creamy malai marinade, tandoor-grilled boti", price:290, cat:"kebab", icon:"🍢", img:WM+"Malai_chicken_tikka.JPG?width=500"},
+  {id:30, name:"Chicken Chapli Kebab", desc:"Flat spiced kebab, Peshawari style", price:270, cat:"kebab", icon:"🍢", img:WM+"Indian_Chicken_Seekh_Kebab.jpg?width=500"},
+  {id:31, name:"Chicken Ghee Roast Kebab", desc:"Desi ghee mein roast kiya spicy kebab", price:300, cat:"kebab", icon:"🍢", img:WM+"Seekh_Kebab.JPG?width=500"},
+  {id:32, name:"BBQ Chicken Wings", desc:"Smoky BBQ sauce mein grilled crispy wings", price:260, cat:"kebab", icon:"🍗", img:WM+"Chicken_wings_as_food.jpg?width=500"},
+  {id:33, name:"Chicken Shashlik", desc:"Capsicum-onion ke saath skewer par grilled", price:310, cat:"kebab", icon:"🍢", img:WM+"Chicken_tikka_%2839093636294%29.jpg?width=500"},
+  {id:34, name:"Chicken Skewers (BBQ)", desc:"Charcoal BBQ pe grilled marinated skewers", price:280, cat:"kebab", icon:"🍢", img:WM+"Skewered_chicken%2C_fish_and_bread_on_the_grill.JPG?width=500"},
+  {id:35, name:"Chicken Boti Kebab", desc:"Rich masalon mein marinated boneless boti", price:290, cat:"kebab", icon:"🍢", img:WM+"Chicken_tikka_%2839771943122%29.jpg?width=500"},
+  {id:36, name:"Charcoal Grilled Chicken", desc:"Poora chicken, smoky charcoal flavour ke saath", price:340, cat:"kebab", icon:"🔥", img:WM+"Tandoori_Chicken_2.jpg?width=500"},
+
+  // Fast Food
+  {id:37, name:"Crispy Fried Chicken (4pc)", desc:"Golden crispy fried chicken, 4 pieces", price:220, cat:"fastfood", icon:"🍗", img:WM+"Crispyfriedchicken.jpg?width=500"},
+  {id:38, name:"Chicken Popcorn", desc:"Bite-size crispy chicken popcorn snack", price:180, cat:"fastfood", icon:"🍿", img:WM+"KFC_Popcorn_Chicken_%2812956064765%29.jpg?width=500"},
+  {id:39, name:"Chicken Nuggets", desc:"Crunchy breaded chicken nuggets, dip ke saath", price:170, cat:"fastfood", icon:"🍗", img:WM+"Chicken_Nuggets.jpg?width=500"},
+  {id:40, name:"Chicken Burger", desc:"Crispy chicken patty, fresh bun aur mayo", price:150, cat:"fastfood", icon:"🍔", img:WM+"Chicken_Burger.jpg?width=500"},
+  {id:41, name:"Chicken Roll (Kathi)", desc:"Chicken tikka wrapped mein paratha roll", price:120, cat:"fastfood", icon:"🌯", img:WM+"Handmade_Chicken_Shawarma_Wrap_-_Lavash.jpg?width=500"},
+  {id:42, name:"Chicken Shawarma Roll", desc:"Grilled chicken, garlic sauce, paratha roll", price:140, cat:"fastfood", icon:"🌯", img:WM+"Shawarma_chicken.jpg?width=500"},
+  {id:43, name:"Chicken 65", desc:"Deep fried spicy South Indian chicken bites", price:230, cat:"fastfood", icon:"🌶️", img:WM+"Chicken_65.jpg?width=500"},
+  {id:44, name:"Chicken Lollipop", desc:"Frenched drumette, crispy aur tangy", price:250, cat:"fastfood", icon:"🍗", img:WM+"Chicken_Lollipop.jpg?width=500"},
+
+  // Chinese
+  {id:45, name:"Chilli Chicken", desc:"Indo-Chinese style spicy chilli-garlic chicken", price:240, cat:"chinese", icon:"🥢", img:WM+"Chicken_Chili_HR2.jpg?width=500"},
+  {id:46, name:"Chicken Manchurian", desc:"Fried chicken balls, tangy Manchurian sauce", price:240, cat:"chinese", icon:"🥢", img:WM+"Chicken_Manchurian.JPG?width=500"},
+  {id:47, name:"Chicken Schezwan", desc:"Tez schezwan sauce mein wok-tossed chicken", price:250, cat:"chinese", icon:"🥢", img:WM+"Chicken_Manchurian_with_fried_herbs.PNG?width=500"},
+  {id:48, name:"Honey Chilli Chicken", desc:"Sweet-spicy honey glaze wala crispy chicken", price:260, cat:"chinese", icon:"🥢", img:WM+"Chicken_Chili_HR2.jpg?width=500"},
+  {id:49, name:"Chicken Hakka Noodles", desc:"Stir-fried noodles chicken aur veggies ke saath", price:200, cat:"chinese", icon:"🍜", img:WM+"Hakka_Noodles.JPG?width=500"},
+  {id:50, name:"Chicken Fried Momos", desc:"Crispy fried chicken momos, spicy chutney ke saath", price:190, cat:"chinese", icon:"🥟", img:WM+"Fried_Chicken_Momos.JPG?width=500"},
+];
+
+let cart = [];
+
+/* ============ RENDER MENU ============ */
+const menuGrid = document.getElementById('menuGrid');
+function renderMenu(list){
+  menuGrid.innerHTML = '';
+  if(list.length === 0){
+    menuGrid.innerHTML = '<div class="no-results">Koi dish nahi mili. Kuch aur try karein.</div>';
+    return;
+  }
+  list.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'item-card';
+    card.innerHTML = `
+      <div class="item-photo-wrap">
+        <div class="item-id mono">#${String(item.id).padStart(2,'0')}</div>
+        <img src="${item.img}" alt="${item.name}" loading="lazy" onerror="this.parentElement.innerHTML+='<div style=\\'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2.5rem;\\'>${item.icon}</div>'">
+      </div>
+      <div class="item-body">
+        <div class="item-name">${item.name}</div>
+        <div class="item-desc">${item.desc}</div>
+        <div class="item-bottom">
+          <div class="item-price">₹${item.price}</div>
+          <button class="add-btn" data-id="${item.id}">+</button>
+        </div>
+      </div>
+    `;
+    menuGrid.appendChild(card);
+  });
+}
+renderMenu(menuItems);
+
+/* ============ FILTER + SEARCH ============ */
+const filterBtns = document.querySelectorAll('.filter-btn');
+const searchInput = document.getElementById('searchInput');
+let activeCat = 'all';
+
+function applyFilters(){
+  const term = searchInput.value.trim().toLowerCase();
+  const filtered = menuItems.filter(item => {
+    const matchCat = activeCat === 'all' || item.cat === activeCat;
+    const matchSearch = item.name.toLowerCase().includes(term);
+    return matchCat && matchSearch;
+  });
+  renderMenu(filtered);
+}
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeCat = btn.dataset.cat;
+    applyFilters();
+  });
+});
+searchInput.addEventListener('input', applyFilters);
+
+/* ============ CART LOGIC ============ */
+const cartDrawer = document.getElementById('cartDrawer');
+const overlay = document.getElementById('overlay');
+const cartItemsEl = document.getElementById('cartItems');
+const cartTotalEl = document.getElementById('cartTotal');
+const cartCountEl = document.getElementById('cartCount');
+
+menuGrid.addEventListener('click', e => {
+  if(e.target.classList.contains('add-btn')){
+    const id = parseInt(e.target.dataset.id);
+    addToCart(id);
+    e.target.textContent = '✓';
+    setTimeout(()=> e.target.textContent = '+', 500);
+  }
+});
+
+function addToCart(id){
+  const item = menuItems.find(i => i.id === id);
+  const existing = cart.find(i => i.id === id);
+  if(existing){
+    existing.qty += 1;
+  } else {
+    cart.push({...item, qty:1});
+  }
+  renderCart();
+}
+
+function changeQty(id, delta){
+  const item = cart.find(i => i.id === id);
+  if(!item) return;
+  item.qty += delta;
+  if(item.qty <= 0){
+    cart = cart.filter(i => i.id !== id);
+  }
+  renderCart();
+}
+
+function renderCart(){
+  const totalCount = cart.reduce((sum,i)=> sum + i.qty, 0);
+  cartCountEl.textContent = totalCount;
+
+  if(cart.length === 0){
+    cartItemsEl.innerHTML = '<div class="cart-empty">Aapka cart khaali hai.<br>Menu se kuch chicken dishes add karein 🍗</div>';
+    cartTotalEl.textContent = '₹0';
+    return;
+  }
+
+  cartItemsEl.innerHTML = '';
+  let total = 0;
+  cart.forEach(item => {
+    total += item.price * item.qty;
+    const row = document.createElement('div');
+    row.className = 'cart-item';
+    row.innerHTML = `
+      <div>
+        <div class="ci-name">${item.name}</div>
+        <div class="ci-price">₹${item.price} x ${item.qty}</div>
+      </div>
+      <div class="qty-controls">
+        <button onclick="changeQty(${item.id}, -1)">−</button>
+        <span class="mono">${item.qty}</span>
+        <button onclick="changeQty(${item.id}, 1)">+</button>
+      </div>
+    `;
+    cartItemsEl.appendChild(row);
+  });
+  cartTotalEl.textContent = '₹' + total;
+}
+renderCart();
+
+document.getElementById('openCart').addEventListener('click', () => {
+  cartDrawer.classList.add('open');
+  overlay.classList.add('open');
+});
+document.getElementById('closeCart').addEventListener('click', closeCartDrawer);
+overlay.addEventListener('click', closeCartDrawer);
+function closeCartDrawer(){
+  cartDrawer.classList.remove('open');
+  overlay.classList.remove('open');
+}
+
+/* ============ WHATSAPP ORDER ============ */
+document.getElementById('whatsappOrder').addEventListener('click', () => {
+  if(cart.length === 0){
+    alert('Pehle menu se kuch items add karein!');
+    return;
+  }
+  let msg = "Namaste Dilshad Chef! Mujhe yeh order chahiye:%0A%0A";
+  let total = 0;
+  cart.forEach(item => {
+    msg += `${item.name} x${item.qty} - ₹${item.price * item.qty}%0A`;
+    total += item.price * item.qty;
+  });
+  msg += `%0ATotal: ₹${total}`;
+  const phone = "919876543210";
+  window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+});
+
+/* ============ MOBILE NAV ============ */
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => navLinks.classList.remove('open'));
+});
+
+/* ============ HERO EMBER PARTICLES ============ */
+const particleContainer = document.getElementById('particles');
+for(let i=0; i<22; i++){
+  const p = document.createElement('div');
+  p.className = 'ember-particle';
+  const size = Math.random() * 5 + 2;
+  p.style.width = size + 'px';
+  p.style.height = size + 'px';
+  p.style.left = Math.random() * 100 + '%';
+  p.style.animationDuration = (Math.random() * 6 + 6) + 's';
+  p.style.animationDelay = (Math.random() * 8) + 's';
+  particleContainer.appendChild(p);
+}
+
+/* ============ CONTACT FORM ============ */
+function handleFormSubmit(e){
+  e.preventDefault();
+  alert('Shukriya! Aapka message mil gaya hai. Hum jald hi aapse sampark karenge.');
+  e.target.reset();
+}
+
+/* ============ HEADER SHADOW ON SCROLL ============ */
+window.addEventListener('scroll', () => {
+  const header = document.querySelector('header');
+  header.style.boxShadow = window.scrollY > 20 ? '0 4px 20px rgba(0,0,0,0.4)' : 'none';
+});
+</script>
+</body>
+</html>
